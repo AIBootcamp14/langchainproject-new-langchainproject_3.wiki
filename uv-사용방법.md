@@ -48,7 +48,7 @@ source {가상 환경 경로}/bin/activate
 <br>
 
 ## windows
-#### ▶️ powershell 실행
+#### ▶️ powershell 실행 및 uv 설치
 ```
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 

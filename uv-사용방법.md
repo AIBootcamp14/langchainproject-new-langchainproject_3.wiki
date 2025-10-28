@@ -1,12 +1,13 @@
 > #### upstage Ubuntu 서버 기준으로 작성하였습니다.
 
-# 📖 uv 설치 (터미널)
+# 📖 uv 설치
+
+## mac/linux
 
 #### ▶️ apt update 실행
 ```
 apt update
 ```
-
 #### ▶️ uv 설치
 ```
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -29,7 +30,6 @@ source ~/.bashrc
 > 참고 2 :
 > 서버 재접속 시 uv 명령어가 실행되지 않는다면 `source ~/.bashrc` 실행
 
-
 #### ▶️ 가상 환경 생성
 ```
 uv venv {가상 환경 이름} --python {사용할 python 버전}
@@ -44,6 +44,34 @@ uv venv my_env --python 3.12
 source {가상 환경 경로}/bin/activate
 ```
 - 가상환경 활성화 상태에서 `deactivate`를 실행하면 비활성화
+
+<br>
+
+## windows
+#### ▶️ powershell 실행
+```
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+```
+- 정상적으로 설치가 되었다면 `uv --version` 명령어 실행 시 버전 출력
+> 참고: 
+> 파이썬이 설치되어 있다면 다음 명령어도 사용가능."pipx install uv" 다만 권장하지는 않음.
+#### ▶️ 가상 환경 생성
+```
+uv venv {가상 환경 이름} --python {사용할 python 버전}
+
+# 예시
+uv venv my_env --python 3.12
+```
+#### ▶️ 가상 환경 활성화
+- uv venv 명령어를 실행하여 생성된 경로를 사용하여 아래 명령어를 실행하면 가상환경 활성화
+```
+bash계열: source {가상 환경 경로}/Scripts/activate
+cmd/powershell: {가상 환경 경로}\Scripts\activate
+```
+- 가상환경 활성화 상태에서 `deactivate`를 실행하면 비활성화
+>참고:
+>powershell에서 '보안 오류: (:) [], PSSecurityException'가 발생했다면, 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process'를 입력 한 후, 다시 시도.
 
 <br>
 <br>

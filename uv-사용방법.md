@@ -1,5 +1,3 @@
-> #### upstage Ubuntu 서버 기준으로 작성하였습니다.
-
 # 📖 uv 설치
 
 ## mac/linux
